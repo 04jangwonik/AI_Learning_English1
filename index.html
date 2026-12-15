@@ -1,1 +1,191 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주격 관계대명사 퀴즈</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4ff;
+        text-align: center;
+        padding: 40px 15px;
+    }
+
+    .quiz-box {
+        background: white;
+        max-width: 600px;
+        margin: auto;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px #0002;
+    }
+
+    h1 {
+        color: #3156a3;
+    }
+
+    .explanation {
+        background: #eaf0ff;
+        padding: 15px;
+        border-radius: 12px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .question {
+        font-size: 23px;
+        font-weight: bold;
+        margin: 30px 0;
+        line-height: 1.6;
+    }
+
+    .blank {
+        color: #e14b4b;
+        border-bottom: 3px solid #e14b4b;
+        padding: 0 15px;
+    }
+
+    button {
+        padding: 13px 25px;
+        margin: 8px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #4778db;
+        color: white;
+    }
+
+    button:hover {
+        background: #244d9e;
+    }
+
+    #result {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 25px;
+    }
+
+    #next {
+        background: #24a36b;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+    <h1>주격 관계대명사 퀴즈!</h1>
+
+    <div class="explanation">
+        <b>주격 관계대명사란?</b><br>
+        앞에 나온 명사를 대신하면서 뒤에 이어지는 절에서
+        주어 역할을 하는 말입니다.<br><br>
+
+        👤 사람 → who / that<br>
+        🐶 사물 또는 동물 → which / that
+    </div>
+
+    <h2 id="number">Question 1</h2>
+
+    <div class="question" id="sentence">
+        The boy <span class="blank">_____</span>
+        plays LOL is 영우.
+    </div>
+
+    <div id="choices">
+        <button onclick="checkAnswer('who')">who</button>
+        <button onclick="checkAnswer('that')">that</button>
+        <button onclick="checkAnswer('which')">which</button>
+    </div>
+
+    <div id="result"></div>
+
+    <button id="next" onclick="nextQuestion()">다음 문제 →</button>
+
+    <h3 id="score"></h3>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        sentence: 'The boy _____ plays LOL is 영우.',
+        answer: 'who',
+        explanation: 'Boy는 사람이므로 who 또는 that을 사용할 수 있습니다.'
+    },
+    {
+        sentence: 'This iPhone _____ 영우 has is cool.',
+        answer: 'which',
+        explanation: 'iPhone은 사물이므로 which 또는 that을 사용할 수 있습니다.'
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function checkAnswer(choice) {
+    const q = questions[current];
+    const result = document.getElementById('result');
+
+    if (choice === q.answer) {
+        result.innerHTML = '🎉 정답입니다!';
+        result.style.color = 'green';
+        score++;
+    } else {
+        result.innerHTML = '❌ 아쉽지만 오답입니다! 정답: ' + q.answer;
+        result.style.color = 'red';
+    }
+
+    document.querySelectorAll('#choices button').forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+    });
+
+    result.innerHTML += '<br><small>' + q.explanation + '</small>';
+
+    document.getElementById('next').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector('.quiz-box').innerHTML =
+            '<h1>퀴즈 완료! 🎊</h1>' +
+            '<h2>총 2문제 중 ' + score + '문제 정답!</h2>' +
+            '<button onclick="location.reload()">다시 풀기</button>';
+    }
+}
+
+function loadQuestion() {
+    document.getElementById('number').innerText =
+        'Question ' + (current + 1);
+
+    document.getElementById('sentence').innerHTML =
+        questions[current].sentence.replace(
+            '_____',
+            '<span class="blank">_____</span>'
+        );
+
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('next').style.display = 'none';
+
+    document.querySelectorAll('#choices button').forEach(btn => {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+    });
+}
+
+</script>
+
+</body>
+</html>
+
